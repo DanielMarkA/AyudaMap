@@ -19,18 +19,18 @@ AyudaMap is a Django web application for mapping and coordinating verified commu
 
 ## Screenshots
 
-### Public Landing Page (`/`)
+### Public Landing Page
 
 ![AyudaMap Public Landing Page](docs/screenshots/landing-desktop.png)
 
 ### Live Aid Map & Dark-Mode Volunteer Dashboard
-| Public Live Aid Map (`/map/`) | Volunteer Dashboard — Dark Mode (`/dashboard/`) |
+| Public Live Aid Map | Volunteer Dashboard — Dark Mode |
 | :---: | :---: |
 | ![Public Live Aid Map](docs/screenshots/map-desktop.png) | ![Volunteer Dashboard in Dark Mode](docs/screenshots/dashboard-dark.png) |
 | Full-viewport Leaflet + CARTO Voyager map with keyword/service search, category chips, and status filter | Split workbench with CARTO Dark Matter tiles, in-place AJAX filters, expanded hub actions, and click-to-pick coordinates |
 
 ### Operations Analytics & Mobile Field Experience
-| Relief Operations Reports (`/reports/`) | Mobile Public Aid Map (`390×844`) |
+| Relief Operations Reports | Mobile Public Aid Map |
 | :---: | :---: |
 | ![Relief Operations Reports](docs/screenshots/reports-desktop.png) | ![Mobile Public Aid Map](docs/screenshots/mobile-map.png) |
 | Live KPIs, open havens by city & service, category breakdown, and field verification audit log | Touch-friendly floating category chips and expandable bottom sheet for field responders |
@@ -40,19 +40,19 @@ AyudaMap is a Django web application for mapping and coordinating verified commu
 ## Features
 
 ### Public Discovery (No Sign-Up Required)
-- **Live coverage landing (`/`)** — Real-time totals for verified hubs, currently open sites, cities covered, community confirmations, and category coverage bars.
-- **Full-viewport aid map (`/map/`)** — Interactive Leaflet map with CARTO basemaps (and automatic OpenStreetMap fallback), category-coded pins, client-side keyword/service search, status filters, pin legend, locate-me, and Google Maps **Directions** links.
+- **Live coverage landing** — Real-time totals for verified hubs, currently open sites, cities covered, community confirmations, and category coverage bars.
+- **Full-viewport aid map** — Interactive Leaflet map with CARTO basemaps (and automatic OpenStreetMap fallback), category-coded pins, client-side keyword/service search, status filters, pin legend, locate-me, and Google Maps **Directions** links.
 - **Verified-only visibility** — Only `is_verified=True` entries appear publicly; internal coordinator notes (`supplies_needed`) remain restricted to Django admin.
 
-### Volunteer Field Operations (`/dashboard/`)
+### Volunteer Field Operations
 - **In-place AJAX filtering** — Filter by category chip (defaults to user preference), effective operating status (`Operational / Open`, `Crowded / Limited`, `Closed`), and **Local volunteers** (`Subquery` matching volunteers in your canonical Philippine city) with shareable URLs.
 - **Safe-haven service tags & operating hours** — Track 8 practical amenities (`Safe Shelter`, `Drinking Water`, `Hot Meals / Packs`, `First Aid / Meds`, `Power / Charging`, `Wi-Fi / Signal`, `PWD Accessible`, `Pet-Friendly`) plus **Open 24/7** or daily `opens_at`/`closes_at` schedules (`Asia/Manila`, including overnight windows) that automatically display as `Closed` after hours.
 - **One-tap verification & audit trail** — Add hubs with click-to-pick or GPS coordinates and standardized PSGC-aligned Philippine city choices ([`apps/locations.py`](apps/locations.py)), confirm active sites atomically (`F('confirmations') + 1`), or update operating statuses—each writing a [`ResourceStatusLog`](apps/home/models.py) entry.
 
 ### Coordinator Analytics & Accounts
-- **Reports dashboard (`/reports/`)** — Live aggregations for open havens by city, open havens by service, aid category breakdowns, and the 15 most recent field audit entries.
-- **Volunteer accounts (`/register/`, `/profile/`, `/settings/`)** — Volunteer onboarding, tabbed profile workspace with avatar upload and personal hub/log history, persistent light/dark theme toggle, map center/zoom defaults, and password management.
-- **Django admin (`/admin/`)** — Staff management for `Resource` and `ResourceStatusLog`.
+- **Reports dashboard** — Live aggregations for open havens by city, open havens by service, aid category breakdowns, and the 15 most recent field audit entries.
+- **Volunteer accounts** — Volunteer onboarding, tabbed profile workspace with avatar upload and personal hub/log history, persistent light/dark theme toggle, map center/zoom defaults, and password management.
+- **Django admin** — Staff management for `Resource` and `ResourceStatusLog`.
 
 ---
 
